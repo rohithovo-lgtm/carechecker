@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareCheck – AI Symptom Triage</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">✚</span>
+      <span class="logo-text">CareCheck</span>
+    </div>
+    <span class="nav-tagline">AI-Powered Health Triage</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Know What Your Symptoms Mean</h1>
+      <p>Describe how you feel in plain language. CareCheck gives you a structured, personalized assessment in seconds — not panic, not guesswork.</p>
+      <a href="#checker" class="btn-primary">Check Symptoms Now</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><span>⚡</span> Instant Analysis</div>
+      <div class="badge"><span>🔒</span> Private & Secure</div>
+      <div class="badge"><span>🌐</span> Accessible to All</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Describe Your Symptoms</h3>
+        <p>Type freely — no medical jargon needed.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Add Your Context</h3>
+        <p>Share your age and any existing conditions.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get Your Assessment</h3>
+        <p>Receive a structured risk report with clear next steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKER FORM -->
+  <section class="checker" id="checker">
+    <div class="checker-card">
+      <h2>Symptom Checker</h2>
+      <p class="checker-sub">Fill in the details below for your personalized triage report.</p>
+
+      <div class="form-group">
+        <label for="symptoms">Describe your symptoms <span class="required">*</span></label>
+        <textarea id="symptoms" rows="4" placeholder="e.g. I have a throbbing headache, mild fever, and feel very tired since yesterday morning..."></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="age">Age <span class="required">*</span></label>
+          <input type="number" id="age" placeholder="e.g. 17" min="1" max="120" />
+        </div>
+        <div class="form-group half">
+          <label for="gender">Gender</label>
+          <select id="gender">
+            <option value="">Prefer not to say</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="conditions">Pre-existing conditions (if any)</label>
+        <input type="text" id="conditions" placeholder="e.g. diabetes, asthma, hypertension — or leave blank" />
+      </div>
+
+      <div class="form-group">
+        <label for="duration">How long have you had these symptoms?</label>
+        <input type="text" id="duration" placeholder="e.g. 2 days, since this morning..." />
+      </div>
+
+      <button class="btn-primary full-width" id="analyzeBtn" onclick="analyzeSymptoms()">
+        <span id="btnText">Analyze Symptoms</span>
+        <span id="btnLoader" class="hidden">Analyzing…</span>
+      </button>
+
+      <p class="disclaimer">⚠️ CareCheck is not a substitute for professional medical advice. Always consult a qualified doctor for diagnosis and treatment.</p>
+    </div>
+  </section>
+
+  <!-- RESULT SECTION -->
+  <section class="result-section hidden" id="resultSection">
+    <div class="result-card" id="resultCard">
+      <div class="result-header" id="resultHeader">
+        <span class="result-icon" id="resultIcon"></span>
+        <div>
+          <h2>Assessment Result</h2>
+          <div class="risk-badge" id="riskBadge"></div>
+        </div>
+      </div>
+      <div class="result-body" id="resultBody"></div>
+      <button class="btn-secondary" onclick="resetForm()">Check Again</button>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Why CareCheck?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feat-icon">🧠</span>
+        <h3>Dynamic AI Reasoning</h3>
+        <p>Handles any symptom combination — not limited to preset conditions.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🎯</span>
+        <h3>Personalized Output</h3>
+        <p>Adapts results to your age, gender, and health background.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🗣️</span>
+        <h3>Plain Language</h3>
+        <p>No medical jargon. Easy to understand for everyone.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🛡️</span>
+        <h3>Safety-First Design</h3>
+        <p>Always flags when a doctor visit is necessary — no false reassurance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="logo-icon">✚</span> CareCheck
+    </div>
+    <p>Built to bridge the gap between symptom onset and medical consultation.</p>
+    <p class="footer-note">Not a medical device. Not a substitute for professional care.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!-- After the result-body div -->
+<div class="result-actions">
+  <button class="btn-secondary" onclick="resetForm()">Check Again</button>
+  <button class="btn-voice" id="speakBtn" onclick="speakResult(lastResult)">🔊 Read Aloud</button>
+</div>
+
+<!-- Before </body> -->
+<script src="script.js"></script>
+<script src="voice.js"></script>
